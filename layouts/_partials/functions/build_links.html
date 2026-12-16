@@ -82,7 +82,10 @@
     {{ end }}
     {{ with $projectPage }}
       {{ $typeF := "project" }}
+      {{/* LOCAL OVERRIDE: if a project page supplies an external_link, point the
+           publication's Project link directly at that URL instead of the local page. */}}
       {{ $urlF := .RelPermalink }}
+      {{ with .Params.external_link }}{{ $urlF = . }}{{ end }}
       {{ $keyF := printf "%s::%s" $typeF $urlF }}
       {{ if not ($seen.Get (printf "set.%s" $keyF)) }}
         {{ $seen.SetInMap "set" $keyF true }}

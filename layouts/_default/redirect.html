@@ -1,0 +1,18 @@
+{{- $target := .Params.redirect_to | default "/agilepf/" -}}
+{{- $url := $target | relURL -}}
+{{- $abs := $target | absURL -}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Redirecting to Agile-PF…</title>
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="{{ $abs }}">
+  <meta http-equiv="refresh" content="0; url={{ $url }}">
+  <script>window.location.replace("{{ $url }}");</script>
+</head>
+<body>
+  <p>This page has moved to the <a href="{{ $url }}">Agile-PF project website</a>.</p>
+</body>
+</html>

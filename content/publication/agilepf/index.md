@@ -46,9 +46,6 @@ featured: false
 links:
 - type: pdf
   url: 'https://asset.jiayasen.top/assets/projects/agilepf/20260807_RAS.pdf'
-- type: website
-  url: '/agilepf/'
-  label: Project Website
 url_code: 'https://github.com/lupinjia/agilepf'
 # url_dataset: 'https://github.com/HugoBlox/hugo-blox-builder'
 # url_poster: ''

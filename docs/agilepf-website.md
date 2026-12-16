@@ -69,6 +69,19 @@ static/agilepf/
   即可，无需改动 HTML（若换文件名，同步修改 `index.html` 中 `.qr-card` 的图片
   `src` 与按钮上的 `data-zoom-src`）。
 
+## 与个人主页其它入口的联动
+
+- `content/publication/agilepf/index.md` 的关联项目仍指向原 Agile-PF 项目文件夹，但该文件夹的
+  `index.md` 现设置了 `external_link: /agilepf/` + `layout: redirect`；
+- `layouts/_partials/functions/build_links.html` 的本地覆盖已支持 `external_link`，因此首页
+  Recent Publications、`/publication/` 列表页和 publication 详情页里的 **Project** 链接直接
+  指向 `/agilepf/`，不再显示旧项目页；
+- `/projects/` 项目网格中的 Agile-PF 卡片通过 `external_link` 直接打开 `/agilepf/`；
+- 旧项目页 URL `/projects/design-and-learning-based-control-of-agile-pf-an-agile-and-easy-to-reproduce-point-foot-biped-robot/`
+  由 `layouts/_default/redirect.html` 做页面跳转（不再呈现原项目内容），更早的
+  `/project/design-and-learning-based-control-of-agile-pf-an-agile-and-easy-to-reproduce-point-foot-biped-robot/`
+  由 `static/project/.../index.html` 直接跳转到 `/agilepf/`。
+
 ## 关于 `agilepf.lupinjia.github.io` 子域名
 
 GitHub Pages **不支持** `<something>.<username>.github.io` 这种子域名：
