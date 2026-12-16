@@ -32,7 +32,7 @@ publication_short: In *RAS*
 abstract: Latest progress in Reinforcement Learning (RL) has spurred growing interest in the development of biped robots. Multiple human-size and small-scale biped robots have demonstrated outstanding locomotion performance. However, they mostly employ custom control boards and actuators or possess complicated architectures, raising the threshold of reproduction for beginner-level enthusiasts in the field of robotics. Biped robots that are easy to reproduce can help accelerate related research and provide accessible platforms for education and benchmarking. In this paper, we develop a smallscale Agile Point-Foot biped robot (Agile-PF) with strong reproducibility. The design emphasizes low-cost and commercially available components and thus reduces the barrier to robot system development. Additionally, we propose an RL-based training framework that incorporates hybrid dynamics representation and sim-to-real alignment techniques. With policies trained via this framework, the robot demonstrates remarkable capabilities, including high-speed running, traversing diverse terrains, pushing recovery, and load-bearing performance.
 
 # Summary. An optional shortened abstract.
-summary: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis posuere tellus ac convallis placerat. Proin tincidunt magna sed ex sollicitudin condimentum.
+summary: Agile-PF is a low-cost, easy-to-reproduce point-foot biped robot that runs at 3 m/s, climbs 30° slopes, carries up to 10 kg and recovers from pushes — enabled by a hybrid-information RL framework and real-to-sim alignment.
 
 tags:
   - Reinforcement Learning
@@ -46,6 +46,9 @@ featured: false
 links:
 - type: pdf
   url: 'https://asset.jiayasen.top/assets/projects/agilepf/20260807_RAS.pdf'
+- type: website
+  url: '/agilepf/'
+  label: Project Website
 url_code: 'https://github.com/lupinjia/agilepf'
 # url_dataset: 'https://github.com/HugoBlox/hugo-blox-builder'
 # url_poster: ''
