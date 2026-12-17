@@ -109,9 +109,31 @@ https://lupinjia.github.io/agilepf/
 4. DNS 生效后等待 HTTPS 证书签发，再勾选 Enforce HTTPS。
 5. 同时把 `index.html` 中的绝对地址 `og:url` / `og:image` / `twitter:image` 改成新域名。
 
+## 视觉与配色（Tesla 风格体系）
+
+页面采用与个人主页一致的 Tesla 风格设计系统（见仓库根目录 `DESIGN.md`）：
+白底、扁平化、无阴影、无渐变、无卡片描边，仅主 CTA 使用 Electric Blue。
+
+- 表面：`--white #ffffff` 与 `--ash #f4f4f4` 交替分区（Hero 为全屏机器人运动拼接图 +
+  碳黑遮罩）；图片、视频与浅灰内容块使用 12px 圆角，按钮使用 4px 圆角。
+- Hero 背景：桌面端 `assets/figures/robot-motion-collage.webp`（奔跑、30° 坡面、草地、
+  台阶、抗扰与 7.5 kg 带载六种运动画面拼接），竖屏/移动端
+  `assets/figures/robot-motion-collage-mobile.webp`（奔跑、抗扰、带载、草地四联竖幅）。
+- 文字：`--carbon #171a20`（标题）、`--graphite #393c41`（正文）、
+  `--pewter #5c5e62`（辅助信息）；浅色底上对比度足够阅读。
+- 强调色：`--blue #3e6ae1` 仅用于 Hero 主按钮 `Paper (PDF)` 与焦点状态；
+  次要按钮、成本条、结果表高亮列、资源和联系面板均使用白/浅灰/碳黑体系。
+- 字体：系统无衬线（`-apple-system` / `Segoe UI` / `Arial` 等），字重仅 400/500；
+  仅 BibTeX 代码与仓库名使用等宽字体。Hero 主标题 40px（移动端 28px），
+  章节标题 32px（移动端 26px），正文 14–16px。
+- 导航：固定顶栏浮于 Hero 之上（透明 + 白字），滚动后切换为磨砂白底；
+  移动端折叠为全屏白色菜单。过渡统一为 0.33s，无位移动画。
+- `favicon.svg`：碳黑 `#171a20` 圆角方块底，白色锐角几何「A」（对应 Agile-PF，也像两条张开的点足腿）与 Electric Blue `#3e6ae1` 横杠；`assets/media/og-image.jpg` 已同步为 Tesla 风格的 Hero 画面。
+
 ## 页面板块
 
-- Hero：论文标题、作者/单位、快捷按钮（Paper / DOI / Code / Video / Hardware & BOM）、完整演示视频、关键指标；
+- Hero：全屏机器人照片背景、论文信息、作者/单位、2 个主按钮（Paper (PDF) / Watch demo）与快捷链接（DOI / Code / Video / Hardware & BOM）；
+- Full demonstration：完整演示视频、视频说明与 4 项关键指标；
 - Abstract、Highlights；
 - Demonstrations：9 段实验结果视频（循环自动播放，可点击放大）；
 - Early tests & failure cases：3 个失败案例 + 1 个早期通信测试（循环自动播放，可点击放大）；

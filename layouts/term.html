@@ -1,0 +1,25 @@
+{{ define "main" }}
+{{ $pages := where .Pages "Section" "!=" "tags" }}
+<div class="tesla-page">
+  <div class="tesla-container tesla-container--reading">
+    <header class="tesla-page-header">
+      <p class="tesla-kicker">Tag</p>
+      <h1>{{ .Title }}</h1>
+    </header>
+    <div class="tesla-news-list">
+      {{ range $pages.ByDate.Reverse }}
+      <article class="tesla-news-item">
+        <div class="tesla-news-date">
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+          {{ with .Section }}<span class="tesla-term-kind">{{ . | humanize }}</span>{{ end }}
+        </div>
+        <div class="tesla-news-body">
+          <h2 class="tesla-news-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+          <p class="tesla-news-summary">{{ replaceRE `(?i)^\s*abstract\s+` "" (partial "functions/get_summary" . | plainify | htmlUnescape) | truncate 180 }}</p>
+        </div>
+      </article>
+      {{ end }}
+    </div>
+  </div>
+</div>
+{{ end }}

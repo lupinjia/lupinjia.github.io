@@ -5,8 +5,16 @@
 
 # Appearance
 appearance:
-  mode: system
-  color: rose
+  mode: light
+  color: blue
+
+# HugoBlox theme engine (v2): one blue family across light and dark modes
+hugoblox:
+  theme:
+    mode: light
+    colors:
+      primary: blue
+      secondary: sky
 
 # SEO
 marketing:
@@ -33,7 +41,7 @@ header:
     blox: "navbar"
     fixed_to_top: true
     show_search: true
-    show_theme_chooser: true
+    show_theme_chooser: false
     logo:
       text: "Yasen Jia"
 

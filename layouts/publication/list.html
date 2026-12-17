@@ -1,0 +1,15 @@
+{{ define "main" }}
+<div class="tesla-page">
+  <div class="tesla-container tesla-container--reading">
+    <header class="tesla-page-header">
+      <h1>{{ .Title }}</h1>
+      {{ with .Content }}<div class="tesla-page-lead">{{ . }}</div>{{ end }}
+    </header>
+    <div class="tesla-pub-list">
+      {{ range .Pages.ByDate.Reverse }}
+        {{ partial "views/citation.html" (dict "item" .) }}
+      {{ end }}
+    </div>
+  </div>
+</div>
+{{ end }}

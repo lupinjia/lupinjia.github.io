@@ -1,0 +1,22 @@
+{{ define "main" }}
+{{ $news := where site.RegularPages "Section" "post" }}
+{{ $news = $news.ByDate.Reverse }}
+<div class="tesla-page">
+  <div class="tesla-container tesla-container--reading">
+    <header class="tesla-page-header">
+      <h1>{{ .Title }}</h1>
+    </header>
+    <div class="tesla-news-list">
+      {{ range $news }}
+      <article class="tesla-news-item">
+        <time class="tesla-news-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+        <div class="tesla-news-body">
+          <h3 class="tesla-news-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+          <p class="tesla-news-summary">{{ partial "functions/get_summary" . | plainify | htmlUnescape }}</p>
+        </div>
+      </article>
+      {{ end }}
+    </div>
+  </div>
+</div>
+{{ end }}

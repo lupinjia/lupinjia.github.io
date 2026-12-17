@@ -7,7 +7,7 @@
   <meta name="description" content="Agile-PF is a low-cost, open-source point-foot biped robot that runs at 3 m/s, climbs 30° slopes, carries up to 10 kg and recovers from pushes — enabled by a hybrid-information RL framework and real-to-sim alignment.">
   <meta name="keywords" content="Agile-PF, biped robot, point-foot robot, reinforcement learning, sim-to-real, robot design, open-source robot, Beijing Institute of Technology">
   <meta name="author" content="Yasen Jia, Chenxiang Zhang, Yan Huang">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#171a20">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Agile-PF: An Agile and Easy-to-Reproduce Point-Foot Biped Robot">
@@ -19,7 +19,7 @@
   <meta name="twitter:description" content="A 13 kg, 0.53 m point-foot biped built from off-the-shelf parts that runs at 3 m/s, climbs 30° slopes, carries 10 kg and recovers from pushes.">
   <meta name="twitter:image" content="https://lupinjia.github.io/agilepf/assets/media/og-image.jpg">
 
-  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="./favicon.svg?v=2" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
 
   <script type="application/ld+json">
@@ -97,17 +97,6 @@
   <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="Agile-PF home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 64 64" class="brand-icon">
-            <rect width="64" height="64" rx="16" fill="currentColor"/>
-            <g fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M19 21h26"/>
-              <path d="M26 24l-6 15-4 11M38 24l6 15 4 11"/>
-            </g>
-            <circle cx="19" cy="50" r="3.2" fill="#fff"/>
-            <circle cx="45" cy="50" r="3.2" fill="#fff"/>
-          </svg>
-        </span>
         <span>Agile-PF</span>
       </a>
 
@@ -127,7 +116,7 @@
         <a class="icon-link" href="https://github.com/lupinjia/agilepf" target="_blank" rel="noopener" aria-label="Agile-PF on GitHub">
           <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
         </a>
-        <a class="btn btn-sm btn-primary" href="https://asset.jiayasen.top/assets/projects/agilepf/20260807_RAS.pdf" target="_blank" rel="noopener">
+        <a class="header-paper" href="https://asset.jiayasen.top/assets/projects/agilepf/20260807_RAS.pdf" target="_blank" rel="noopener">
           <svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>
           Paper
         </a>
@@ -156,18 +145,15 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="container">
         <div class="hero-inner">
-          <div class="eyebrow-row">
-            <a class="badge badge-accent" href="https://doi.org/10.1016/j.robot.2026.105809" target="_blank" rel="noopener">
-              <span class="badge-dot" aria-hidden="true"></span>
-              Robotics and Autonomous Systems
-            </a>
-            <a class="badge" href="https://doi.org/10.1016/j.robot.2026.105809" target="_blank" rel="noopener">
-              DOI: 10.1016/j.robot.2026.105809
-            </a>
-          </div>
+          <p class="paper-meta">
+            <a href="https://doi.org/10.1016/j.robot.2026.105809" target="_blank" rel="noopener"><span class="journal-name">Robotics and Autonomous Systems</span></a>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <a href="https://doi.org/10.1016/j.robot.2026.105809" target="_blank" rel="noopener">DOI: 10.1016/j.robot.2026.105809</a>
+          </p>
 
           <h1 id="hero-title">
-            Design and <span class="nowrap">Learning-based</span> Control of <span class="grad">Agile-PF</span>:<span class="h1-sub">an Agile and Easy-to-Reproduce Point-Foot Biped Robot</span>
+            Design and <span class="nowrap">Learning-based</span> Control of Agile-PF:
+            <span class="h1-sub">an Agile and Easy-to-Reproduce Point-Foot Biped Robot</span>
           </h1>
 
           <p class="authors">
@@ -183,25 +169,28 @@
               <svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>
               Paper (PDF)
             </a>
-            <a class="btn" href="https://doi.org/10.1016/j.robot.2026.105809" target="_blank" rel="noopener">
-              <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
-              DOI
-            </a>
-            <a class="btn" href="https://github.com/lupinjia/agilepf" target="_blank" rel="noopener">
-              <svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>
-              Code
-            </a>
-            <a class="btn" href="https://www.bilibili.com/video/BV1pxHG68E81/" target="_blank" rel="noopener">
+            <a class="btn btn-secondary" href="#showcase">
               <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>
-              Video
-            </a>
-            <a class="btn" href="https://www.sciencedirect.com/science/article/pii/S0921889026004811#appSB" target="_blank" rel="noopener">
-              <svg class="icon" aria-hidden="true"><use href="#i-chip"/></svg>
-              Hardware &amp; BOM
+              Watch demo
             </a>
           </div>
-        </div>
 
+          <div class="hero-links" aria-label="Paper and project links">
+            <a href="https://doi.org/10.1016/j.robot.2026.105809" target="_blank" rel="noopener">DOI</a>
+            <span class="dot" aria-hidden="true">·</span>
+            <a href="https://github.com/lupinjia/agilepf" target="_blank" rel="noopener">Code</a>
+            <span class="dot" aria-hidden="true">·</span>
+            <a href="https://www.bilibili.com/video/BV1pxHG68E81/" target="_blank" rel="noopener">Video</a>
+            <span class="dot" aria-hidden="true">·</span>
+            <a href="https://www.sciencedirect.com/science/article/pii/S0921889026004811#appSB" target="_blank" rel="noopener">Hardware &amp; BOM</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FULL DEMONSTRATION ================= -->
+    <section class="section section--showcase" id="showcase" aria-label="Full demonstration">
+      <div class="container">
         <div class="hero-media" data-reveal>
           <video controls playsinline preload="none" poster="./assets/media/hero-poster.webp" aria-label="Full Agile-PF demonstration video">
             <source src="https://asset.jiayasen.top/assets/projects/agilepf/agilepf_demo_video.mp4" type="video/mp4">
@@ -241,17 +230,18 @@
     <!-- ================= ABSTRACT ================= -->
     <section class="section" id="abstract" aria-labelledby="abstract-title">
       <div class="container">
-        <div class="section-head" data-reveal>
-          <p class="eyebrow">Abstract</p>
-          <h2 id="abstract-title">Agile, capable, and easy to reproduce</h2>
-        </div>
-        <div class="prose prose-wide" data-reveal>
-          <p>
-            Latest progress in reinforcement learning (RL) has spurred growing interest in the development of biped robots. Multiple human-size and small-scale biped robots have demonstrated outstanding locomotion performance. However, they mostly employ custom control boards and actuators or possess complicated architectures, raising the threshold of reproduction for beginner-level enthusiasts in the field of robotics. Biped robots that are easy to reproduce can help accelerate related research and provide accessible platforms for education and benchmarking.
-          </p>
-          <p>
-            In this paper, we develop a small-scale <strong>Agile Point-Foot biped robot (Agile-PF)</strong> with strong reproducibility. The design emphasizes low-cost and commercially available components and thus reduces the barrier to robot system development. Additionally, we propose an RL-based training framework that incorporates hybrid dynamics representation and sim-to-real alignment techniques. With policies trained via this framework, the robot demonstrates remarkable capabilities, including high-speed running, traversing diverse terrains, pushing recovery, and load-bearing performance.
-          </p>
+        <div class="abstract-grid">
+          <div class="section-head section-head--flush" data-reveal>
+            <h2 id="abstract-title">Agile, capable, and easy to reproduce</h2>
+          </div>
+          <div class="prose prose-wide" data-reveal>
+            <p>
+              Latest progress in reinforcement learning (RL) has spurred growing interest in the development of biped robots. Multiple human-size and small-scale biped robots have demonstrated outstanding locomotion performance. However, they mostly employ custom control boards and actuators or possess complicated architectures, raising the threshold of reproduction for beginner-level enthusiasts in the field of robotics. Biped robots that are easy to reproduce can help accelerate related research and provide accessible platforms for education and benchmarking.
+            </p>
+            <p>
+              In this paper, we develop a small-scale <strong>Agile Point-Foot biped robot (Agile-PF)</strong> with strong reproducibility. The design emphasizes low-cost and commercially available components and thus reduces the barrier to robot system development. Additionally, we propose an RL-based training framework that incorporates hybrid dynamics representation and sim-to-real alignment techniques. With policies trained via this framework, the robot demonstrates remarkable capabilities, including high-speed running, traversing diverse terrains, pushing recovery, and load-bearing performance.
+            </p>
+          </div>
         </div>
 
         <figure class="figure-card figure-hero" data-reveal>
@@ -268,32 +258,19 @@
     <section class="section section--soft" id="highlights" aria-labelledby="highlights-title">
       <div class="container">
         <div class="section-head" data-reveal>
-          <p class="eyebrow">Highlights</p>
           <h2 id="highlights-title">Why Agile-PF?</h2>
           <p class="lead">Three ideas make Agile-PF both straightforward to build and unusually athletic for a small-scale biped.</p>
         </div>
-        <div class="grid grid-3">
-          <article class="card highlight-card" data-reveal>
-            <div class="card-top">
-              <span class="icon-chip"><svg class="icon" aria-hidden="true"><use href="#i-cube"/></svg></span>
-              <span class="card-index">01</span>
-            </div>
+        <div class="highlight-grid">
+          <article class="highlight-col" data-reveal>
             <h3>Off-the-shelf &amp; open source</h3>
             <p>No custom control boards or actuators: a RDKX5 compute module, DM-MC02 motor controller, HI14M0 IMU and six ENCOS EC-A8112-P1-18 joint modules. Mechanical parts are 3D-printable or CNC-machinable, bringing the total build to about <strong>$5,000–$6,400</strong>.</p>
           </article>
-          <article class="card highlight-card" data-reveal>
-            <div class="card-top">
-              <span class="icon-chip"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg></span>
-              <span class="card-index">02</span>
-            </div>
+          <article class="highlight-col" data-reveal>
             <h3>Low-inertia point-foot design</h3>
             <p>All three actuators of each leg sit at the hip, while a closed-chain four-bar linkage drives the knee. Leg linkages weigh roughly <strong>1 kg (7.7% of total mass)</strong>, and curved rubber point feet with a gridded sole keep ground contact crisp and impact-tolerant.</p>
           </article>
-          <article class="card highlight-card" data-reveal>
-            <div class="card-top">
-              <span class="icon-chip"><svg class="icon" aria-hidden="true"><use href="#i-chip"/></svg></span>
-              <span class="card-index">03</span>
-            </div>
+          <article class="highlight-col" data-reveal>
             <h3>Learning that transfers</h3>
             <p>A hybrid encoder couples explicit physical estimates with an implicit dynamics latent. Real-to-sim alignment identifies joint friction, damping, armature and a 20 ms delay from real motor trajectories — enabling <strong>zero-shot sim-to-real deployment at 50 Hz</strong>.</p>
           </article>
@@ -305,7 +282,6 @@
     <section class="section" id="demos" aria-labelledby="demos-title">
       <div class="container">
         <div class="section-head" data-reveal>
-          <p class="eyebrow">Demonstrations</p>
           <h2 id="demos-title">See Agile-PF in action</h2>
           <p class="lead">Recorded on the physical robot. Clips autoplay muted on loop while in view — click any clip to open the full-size player.</p>
         </div>
@@ -434,10 +410,9 @@
     </section>
 
     <!-- ================= EARLY TESTS & FAILURES ================= -->
-    <section class="section section--failures" id="failures" aria-labelledby="failures-title">
+    <section class="section section--soft" id="failures" aria-labelledby="failures-title">
       <div class="container">
         <div class="section-head" data-reveal>
-          <p class="eyebrow eyebrow-warm">Early tests &amp; failure cases</p>
           <h2 id="failures-title">What didn't work — and what it taught us</h2>
           <p class="lead">Before Agile-PF converged on its final controller and communication stack, early prototypes went through a series of tests and failure modes. We share a few of them here — both for transparency and as a reference for builders who may observe similar behavior.</p>
         </div>
@@ -505,10 +480,9 @@
     </section>
 
     <!-- ================= HARDWARE ================= -->
-    <section class="section section--soft" id="hardware" aria-labelledby="hardware-title">
+    <section class="section" id="hardware" aria-labelledby="hardware-title">
       <div class="container">
         <div class="section-head" data-reveal>
-          <p class="eyebrow">Robot design</p>
           <h2 id="hardware-title">Simple architecture, serious performance</h2>
           <p class="lead">A 0.53 m, 13 kg biped built from off-the-shelf electronics and a modular three-block body: battery compartment, electronics enclosure and lower-limb assembly.</p>
         </div>
@@ -629,7 +603,7 @@
           </div>
 
           <aside class="cost-card" aria-label="Build cost summary">
-            <p class="eyebrow eyebrow-light">Build cost</p>
+            <h3 class="cost-title">Build cost</h3>
             <div class="cost-main">$6,395</div>
             <p class="cost-sub">≈ <strong>$5,000</strong> with 3D-printed mechanical parts instead of CNC aluminium</p>
 
@@ -660,20 +634,16 @@
     </section>
 
     <!-- ================= LEARNING ================= -->
-    <section class="section" id="learning" aria-labelledby="learning-title">
+    <section class="section section--soft" id="learning" aria-labelledby="learning-title">
       <div class="container">
         <div class="section-head" data-reveal>
-          <p class="eyebrow">Learning-based control</p>
           <h2 id="learning-title">From simulation to the real robot, zero-shot</h2>
           <p class="lead">One 50 Hz policy is trained for 5,000 PPO iterations in IsaacGym — about 85 minutes on a single RTX 3080 — and deployed on the onboard RDKX5 with roughly 12 ms inference latency. Two components make it robust and transferable.</p>
         </div>
 
         <div class="grid grid-2 method-grid">
-          <article class="card method-card" data-reveal>
-            <div class="card-top">
-              <span class="icon-chip"><svg class="icon" aria-hidden="true"><use href="#i-cube"/></svg></span>
-              <span class="card-kicker">Dynamics representation</span>
-            </div>
+          <article class="method-card" data-reveal>
+            <p class="method-kicker">Dynamics representation</p>
             <h3>Hybrid information: explicit physics + implicit latent</h3>
             <p>A hybrid encoder maps a 5-step proprioceptive observation history into two complementary representations:</p>
             <ul class="check-list">
@@ -683,11 +653,8 @@
             <p>A decoder reconstructs the next observation from both, and the actor conditions on the current observation plus the encoded hybrid state. An asymmetric critic uses privileged simulated state during training only.</p>
           </article>
 
-          <article class="card method-card" data-reveal>
-            <div class="card-top">
-              <span class="icon-chip"><svg class="icon" aria-hidden="true"><use href="#i-chip"/></svg></span>
-              <span class="card-kicker">Real-to-sim alignment</span>
-            </div>
+          <article class="method-card" data-reveal>
+            <p class="method-kicker">Real-to-sim alignment</p>
             <h3>System identification from real motor response</h3>
             <p>Instead of hand-tuning simulation, 1–3 Hz sine-wave joint targets are sent to the real robot and joint data is collected at 200 Hz for one minute.</p>
             <ul class="check-list">
@@ -746,10 +713,9 @@
     </section>
 
     <!-- ================= RESULTS ================= -->
-    <section class="section section--soft" id="results" aria-labelledby="results-title">
+    <section class="section" id="results" aria-labelledby="results-title">
       <div class="container">
         <div class="section-head" data-reveal>
-          <p class="eyebrow">Results</p>
           <h2 id="results-title">Agile beyond its class</h2>
           <p class="lead">The same unified policy handles running, slopes, stairs, rough terrain, payloads and impacts — no task-specific controllers or terrain maps.</p>
         </div>
@@ -955,10 +921,9 @@
     </section>
 
     <!-- ================= BIBTEX ================= -->
-    <section class="section" id="bibtex" aria-labelledby="bibtex-title">
+    <section class="section section--soft" id="bibtex" aria-labelledby="bibtex-title">
       <div class="container">
         <div class="section-head" data-reveal>
-          <p class="eyebrow">Citation</p>
           <h2 id="bibtex-title">BibTeX</h2>
           <p class="lead">If you find Agile-PF useful in your research, please consider citing our paper.</p>
         </div>
@@ -991,63 +956,56 @@
     </section>
 
     <!-- ================= RESOURCES ================= -->
-    <section class="section section--soft" id="resources" aria-labelledby="resources-title">
+    <section class="section" id="resources" aria-labelledby="resources-title">
       <div class="container">
         <div class="section-head" data-reveal>
-          <p class="eyebrow">Open source</p>
           <h2 id="resources-title">Build, train, and run Agile-PF</h2>
           <p class="lead">Everything needed to reproduce the platform is open source or documented in the paper's supplementary material.</p>
         </div>
 
         <div class="grid grid-3 resource-grid">
-          <article class="card resource-card" data-reveal>
+          <article class="resource-card" data-reveal>
             <div class="card-top">
-              <span class="icon-chip"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></span>
               <svg class="icon arrow-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
             </div>
             <h3><a class="stretched-link" href="https://github.com/lupinjia/agilepf" target="_blank" rel="noopener">Entry &amp; overview</a></h3>
             <p class="repo-name">lupinjia/agilepf</p>
             <p>Entry point for Agile-PF: paper, video and links to the whole hardware, training and deployment stack.</p>
           </article>
-          <article class="card resource-card" data-reveal>
+          <article class="resource-card" data-reveal>
             <div class="card-top">
-              <span class="icon-chip"><svg class="icon" aria-hidden="true"><use href="#i-chip"/></svg></span>
               <svg class="icon arrow-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
             </div>
             <h3><a class="stretched-link" href="https://github.com/lupinjia/agilepf_hardware" target="_blank" rel="noopener">Hardware</a></h3>
             <p class="repo-name">lupinjia/agilepf_hardware</p>
             <p>Hardware code and design files for the robot. Mechanical drawings and the bill of materials are also in the paper's <a href="https://www.sciencedirect.com/science/article/pii/S0921889026004811#appSB" target="_blank" rel="noopener">online appendix</a>.</p>
           </article>
-          <article class="card resource-card" data-reveal>
+          <article class="resource-card" data-reveal>
             <div class="card-top">
-              <span class="icon-chip"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg></span>
               <svg class="icon arrow-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
             </div>
             <h3><a class="stretched-link" href="https://github.com/lupinjia/agilepf_mjlab" target="_blank" rel="noopener">RL training</a></h3>
             <p class="repo-name">lupinjia/agilepf_mjlab</p>
             <p>Reinforcement learning training code for Agile-PF, built on mjlab.</p>
           </article>
-          <article class="card resource-card" data-reveal>
+          <article class="resource-card" data-reveal>
             <div class="card-top">
-              <span class="icon-chip"><svg class="icon" aria-hidden="true"><use href="#i-cube"/></svg></span>
               <svg class="icon arrow-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
             </div>
             <h3><a class="stretched-link" href="https://github.com/lupinjia/agilepf_deploy" target="_blank" rel="noopener">Deployment</a></h3>
             <p class="repo-name">lupinjia/agilepf_deploy</p>
             <p>Deployment code for running trained policies on the onboard RDKX5 computer.</p>
           </article>
-          <article class="card resource-card" data-reveal>
+          <article class="resource-card" data-reveal>
             <div class="card-top">
-              <span class="icon-chip"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></span>
               <svg class="icon arrow-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
             </div>
             <h3><a class="stretched-link" href="https://github.com/lupinjia/dm_downboard_ctrl" target="_blank" rel="noopener">Low-level control</a></h3>
             <p class="repo-name">lupinjia/dm_downboard_ctrl</p>
             <p>Downboard control code for the DM-MC02 motor controller used in Agile-PF.</p>
           </article>
-          <article class="card resource-card" data-reveal>
+          <article class="resource-card" data-reveal>
             <div class="card-top">
-              <span class="icon-chip"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></span>
               <svg class="icon arrow-icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
             </div>
             <h3><a class="stretched-link" href="https://github.com/lupinjia" target="_blank" rel="noopener">SDK &amp; simulation</a></h3>
@@ -1085,17 +1043,6 @@
     <div class="container footer-inner">
       <div class="footer-brand">
         <a class="brand brand-footer" href="#top">
-          <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 64 64" class="brand-icon">
-              <rect width="64" height="64" rx="16" fill="currentColor"/>
-              <g fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M19 21h26"/>
-                <path d="M26 24l-6 15-4 11M38 24l6 15 4 11"/>
-              </g>
-              <circle cx="19" cy="50" r="3.2" fill="#fff"/>
-              <circle cx="45" cy="50" r="3.2" fill="#fff"/>
-            </svg>
-          </span>
           <span>Agile-PF</span>
         </a>
         <p>Agile Point-Foot Biped Robot<br>School of Mechatronical Engineering, Beijing Institute of Technology</p>

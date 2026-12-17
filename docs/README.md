@@ -365,7 +365,13 @@ pagination:
 ```yaml
 appearance:
   mode: system                # 主题模式: light/dark/system
-  color: rose                 # 主题颜色
+  color: blue                 # 主题颜色
+
+hugoblox:
+  theme:
+    colors:
+      primary: blue           # HugoBlox v2 主题主色（深浅色统一）
+      secondary: sky          # 辅助色
 
 marketing:
   seo:
@@ -398,8 +404,11 @@ main:
 编辑 `config/_default/params.yaml`:
 
 ```yaml
-appearance:
-  color: blue                 # 可选: blue, red, green, rose, etc.
+hugoblox:
+  theme:
+    colors:
+      primary: blue
+      secondary: sky
 ```
 
 ### 修改首页区块

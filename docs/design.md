@@ -241,7 +241,7 @@ config/
 | 配置项 | 文件 | 说明 |
 |--------|------|------|
 | Site Title | `hugo.yaml` | Yasen Jia |
-| Theme Color | `params.yaml` | rose |
+| Theme Color | `params.yaml` | blue / sky（`hugoblox.theme.colors`，深浅色统一蓝色系） |
 | Dark Mode | `params.yaml` | system (跟随系统) |
 | Analytics | `params.yaml` | Google Analytics G-P1GPL6RY3W |
 | Navbar | `params.yaml` | 固定顶部 + 搜索 + 主题切换 |

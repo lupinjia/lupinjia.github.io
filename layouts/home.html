@@ -1,0 +1,239 @@
+{{ define "main" }}
+{{ $profile := partial "functions/get_author_profile" (dict "slug" "me") }}
+{{ $pubs := where site.RegularPages "Section" "publication" }}
+{{ $pubs = $pubs.ByDate.Reverse }}
+{{ $news := where site.RegularPages "Section" "post" }}
+{{ $news = $news.ByDate.Reverse }}
+{{ $humanoid := site.GetPage "projects/Humanoid Perceptive Locomotion" }}
+{{ $parkour := site.GetPage "projects/Quadruped Robot Parkour" }}
+{{ $leggedgym := site.GetPage "projects/LeggedGym-Ex" }}
+
+{{ $imgHumanoid := "" }}
+{{ with $humanoid }}{{ with partial "functions/get_featured_image.html" . }}{{ $imgHumanoid = (.Process "fill 1920x1080 Center webp").RelPermalink }}{{ end }}{{ end }}
+{{ $imgParkour := "" }}
+{{ with $parkour }}{{ with partial "functions/get_featured_image.html" . }}{{ $imgParkour = (.Process "fill 1920x1080 Center webp").RelPermalink }}{{ end }}{{ end }}
+{{ $imgLeggedGym := "" }}
+{{ with $leggedgym }}{{ with partial "functions/get_featured_image.html" . }}{{ $imgLeggedGym = (.Process "fill 1200x600 Center webp").RelPermalink }}{{ end }}{{ end }}
+{{ $imgHumanoidCard := "" }}
+{{ with $humanoid }}{{ with partial "functions/get_featured_image.html" . }}{{ $imgHumanoidCard = (.Process "fill 1200x600 Center webp").RelPermalink }}{{ end }}{{ end }}
+{{ $imgParkourCard := "" }}
+{{ with $parkour }}{{ with partial "functions/get_featured_image.html" . }}{{ $imgParkourCard = (.Process "fill 1200x600 Center webp").RelPermalink }}{{ end }}{{ end }}
+
+{{ $avatarURL := "" }}
+{{ with resources.Get "media/authors/me.png" }}{{ $avatarURL = (.Process "fill 800x1000 Center webp").RelPermalink }}{{ end }}
+
+{{ $slides := slice
+  (dict
+    "title" "Yasen Jia"
+    "meta" "Beijing Institute of Technology · Robot Learning & Legged Locomotion"
+    "subtitle" "Robot learning researcher building agile legged robots — from hardware design and reinforcement learning to real-world deployment."
+    "image" "/agilepf/assets/figures/robot-motion-collage.webp"
+    "image_mobile" "/agilepf/assets/figures/robot-motion-collage-mobile.webp"
+    "primary_text" "Explore Agile-PF"
+    "primary_url" "/agilepf/"
+    "secondary_text" "View Publications"
+    "secondary_url" "/publication/"
+  )
+  (dict
+    "title" "Humanoid Perceptive Locomotion"
+    "meta" "Research project"
+    "subtitle" "End-to-end depth-image reinforcement learning policies for humanoid locomotion."
+    "image" $imgHumanoid
+    "primary_text" "View Project"
+    "primary_url" "/projects/humanoid-perceptive-locomotion/"
+    "secondary_text" "All Projects"
+    "secondary_url" "/projects/"
+  )
+  (dict
+    "title" "Quadruped Robot Parkour"
+    "meta" "Research project"
+    "subtitle" "Learning parkour skills on a Unitree Go2 with depth-image reinforcement learning."
+    "image" $imgParkour
+    "primary_text" "View Project"
+    "primary_url" "/projects/quadruped-robot-parkour/"
+    "secondary_text" "All Projects"
+    "secondary_url" "/projects/"
+  )
+}}
+
+{{ $work := slice
+  (dict "title" "Agile-PF" "meta" "Point-foot biped · 3 m/s running · RAS 2027" "url" "/agilepf/" "image" "/agilepf/assets/figures/robot-real.webp" "external" false)
+  (dict "title" "Humanoid Perceptive Locomotion" "meta" "Depth-image RL for humanoid locomotion" "url" "/projects/humanoid-perceptive-locomotion/" "image" $imgHumanoidCard "external" false)
+  (dict "title" "Quadruped Robot Parkour" "meta" "Parkour skills on a Unitree Go2" "url" "/projects/quadruped-robot-parkour/" "image" $imgParkourCard "external" false)
+  (dict "title" "LeggedGym-Ex" "meta" "Open-source legged-robot training framework" "url" "/projects/leggedgym-ex/" "image" $imgLeggedGym "external" false)
+}}
+
+{{/* ================= HERO CAROUSEL ================= */}}
+<section class="tesla-hero" data-tesla-carousel aria-label="Featured research">
+  <div class="tesla-carousel-slides">
+    {{ range $i, $s := $slides }}
+    <article class="tesla-slide{{ if eq $i 0 }} is-active{{ end }}" data-slide="{{ $i }}" aria-hidden="{{ if eq $i 0 }}false{{ else }}true{{ end }}">
+      {{ with $s.image }}
+        {{ if eq $i 0 }}
+        <picture class="tesla-slide-picture">
+          {{ with $s.image_mobile }}<source media="(max-aspect-ratio: 1/1)" srcset="{{ . }}">{{ end }}
+          <img class="tesla-slide-img" src="{{ $s.image }}" alt="" fetchpriority="high">
+        </picture>
+        {{ else }}
+        <img class="tesla-slide-img" src="{{ . }}" alt="" loading="lazy">
+        {{ end }}
+      {{ end }}
+      <div class="tesla-slide-scrim" aria-hidden="true"></div>
+      <div class="tesla-slide-content">
+        <p class="tesla-slide-meta">{{ $s.meta }}</p>
+        {{ if eq $i 0 }}<h1 class="tesla-slide-title">{{ $s.title }}</h1>{{ else }}<h2 class="tesla-slide-title">{{ $s.title }}</h2>{{ end }}
+        <p class="tesla-slide-subtitle">{{ $s.subtitle }}</p>
+        <div class="tesla-slide-actions">
+          <a class="tesla-btn tesla-btn-primary" href="{{ $s.primary_url }}">{{ $s.primary_text }}</a>
+          <a class="tesla-btn tesla-btn-secondary" href="{{ $s.secondary_url }}">{{ $s.secondary_text }}</a>
+        </div>
+      </div>
+    </article>
+    {{ end }}
+  </div>
+  {{ if gt (len $slides) 1 }}
+  <button class="tesla-carousel-arrow tesla-carousel-prev" type="button" aria-label="Previous slide" data-carousel-prev>
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+  </button>
+  <button class="tesla-carousel-arrow tesla-carousel-next" type="button" aria-label="Next slide" data-carousel-next>
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+  </button>
+  <div class="tesla-carousel-dots" role="tablist" aria-label="Hero slides">
+    {{ range $i, $s := $slides }}
+    <button class="tesla-carousel-dot{{ if eq $i 0 }} is-active{{ end }}" type="button" role="tab" data-carousel-dot="{{ $i }}" aria-label="Show slide {{ add $i 1 }}: {{ $s.title }}" aria-current="{{ if eq $i 0 }}true{{ else }}false{{ end }}"></button>
+    {{ end }}
+  </div>
+  {{ end }}
+</section>
+
+{{/* ================= ABOUT ================= */}}
+<section class="tesla-section" id="about">
+  <div class="tesla-container">
+    <div class="tesla-about">
+      <div class="tesla-about-copy">
+        <p class="tesla-kicker">About</p>
+        <h2 class="tesla-section-title">Yasen Jia</h2>
+        <p class="tesla-promo">Robotics researcher focused on reinforcement learning for legged locomotion.</p>
+        <div class="tesla-body">{{ $profile.bio | markdownify }}</div>
+        <p class="tesla-body tesla-interests-line"><span class="tesla-label">Interests</span> {{ delimit hugo.Data.authors.me.interests " · " }}</p>
+        <div class="tesla-inline-links">
+          {{ range $profile.links }}
+            {{ $label := default "" .label }}
+            {{ if not $label }}
+              {{ if in .icon "at-symbol" }}{{ $label = "Email" }}
+              {{ else if in .icon "github" }}{{ $label = "GitHub" }}
+              {{ else if in .icon "google-scholar" }}{{ $label = "Google Scholar" }}
+              {{ else if in .icon "bilibili" }}{{ $label = "Bilibili" }}
+              {{ else }}{{ $label = "Link" }}{{ end }}
+            {{ end }}
+            <a class="tesla-text-link" href="{{ .url }}"{{ if findRE `^http` .url }} target="_blank" rel="noopener"{{ end }}>{{ $label }}</a>
+          {{ end }}
+        </div>
+      </div>
+      {{ with $avatarURL }}
+      <figure class="tesla-portrait">
+        <img src="{{ . }}" alt="Portrait of Yasen Jia" loading="lazy" decoding="async">
+      </figure>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+{{/* ================= SELECTED WORK ================= */}}
+<section class="tesla-section" id="work">
+  <div class="tesla-container">
+    <h2 class="tesla-section-title">Selected Work</h2>
+    <div class="tesla-work-grid">
+      {{ range $work }}
+      <a class="tesla-category-card" href="{{ .url }}"{{ if .external }} target="_blank" rel="noopener"{{ end }}>
+        {{ with .image }}<img src="{{ . }}" alt="" loading="lazy" decoding="async">{{ end }}
+        <span class="tesla-category-content">
+          <span class="tesla-category-title">{{ .title }}</span>
+          <span class="tesla-category-meta">{{ .meta }}</span>
+        </span>
+      </a>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+{{/* ================= PUBLICATIONS ================= */}}
+<section class="tesla-section" id="papers">
+  <div class="tesla-container tesla-container--reading">
+    <h2 class="tesla-section-title">Recent Publications</h2>
+    <div class="tesla-pub-list">
+      {{ range $pubs }}
+        {{ partial "views/citation.html" (dict "item" .) }}
+      {{ end }}
+    </div>
+    <p class="tesla-section-foot"><a class="tesla-text-link" href="{{ "/publication/" | relLangURL }}">All publications</a></p>
+  </div>
+</section>
+
+{{/* ================= EXPERIENCE & EDUCATION ================= */}}
+<section class="tesla-section" id="experience">
+  <div class="tesla-container tesla-container--reading">
+    <h2 class="tesla-section-title">Education &amp; Experience</h2>
+    <div class="tesla-resume-grid">
+      <div class="tesla-resume-col">
+        <h3 class="tesla-col-title">Education</h3>
+        <div class="tesla-timeline">
+          {{ range hugo.Data.authors.me.education }}
+          <div class="tesla-timeline-item">
+            <p class="tesla-timeline-meta">
+              <span>{{ with .start }}{{ (time .).Format "January 2006" }}{{ end }} – {{ with .end }}{{ if eq . "now" }}Present{{ else }}{{ (time .).Format "January 2006" }}{{ end }}{{ end }}</span>
+            </p>
+            <h4 class="tesla-item-title">{{ .area }}</h4>
+            <p class="tesla-item-sub">{{ .institution }}</p>
+          </div>
+          {{ end }}
+        </div>
+      </div>
+      <div class="tesla-resume-col">
+        <h3 class="tesla-col-title">Experience</h3>
+        <div class="tesla-timeline">
+          {{ range hugo.Data.authors.me.experience }}
+          <div class="tesla-timeline-item">
+            <p class="tesla-timeline-meta">
+              <span>{{ with .start }}{{ (time .).Format "January 2006" }}{{ end }} – {{ with .end }}{{ if eq . "now" }}Present{{ else }}{{ (time .).Format "January 2006" }}{{ end }}{{ end }}</span>
+            </p>
+            <h4 class="tesla-item-title">{{ .role }}</h4>
+            <p class="tesla-item-sub">{{ .org }}</p>
+            {{ with .summary }}<div class="tesla-item-body">{{ . | markdownify }}</div>{{ end }}
+            {{ with .button }}<a class="tesla-text-link" href="{{ .url }}">{{ .text }}</a>{{ end }}
+          </div>
+          {{ end }}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{/* ================= NEWS ================= */}}
+<section class="tesla-section" id="news">
+  <div class="tesla-container tesla-container--reading">
+    <h2 class="tesla-section-title">Recent News</h2>
+    <div class="tesla-news-list">
+      {{ range first 5 $news }}
+      <article class="tesla-news-item">
+        <time class="tesla-news-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+        <div class="tesla-news-body">
+          <h3 class="tesla-news-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+          <p class="tesla-news-summary">{{ partial "functions/get_summary" . | plainify | htmlUnescape }}</p>
+        </div>
+      </article>
+      {{ end }}
+    </div>
+    <p class="tesla-section-foot"><a class="tesla-text-link" href="{{ "/post/" | relLangURL }}">All news</a></p>
+  </div>
+</section>
+
+{{/* ================= CONTACT ================= */}}
+<section class="tesla-section tesla-contact">
+  <div class="tesla-container tesla-contact-inner">
+    <h2 class="tesla-section-title">Get in touch</h2>
+    <p class="tesla-contact-text">Open to research collaborations and conversations about legged robots and robot learning.</p>
+    <a class="tesla-btn tesla-btn-primary" href="mailto:jiayasen021003@gmail.com">Email me</a>
+  </div>
+</section>
+{{ end }}

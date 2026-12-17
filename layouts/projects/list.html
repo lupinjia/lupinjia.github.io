@@ -1,0 +1,36 @@
+{{ define "main" }}
+{{ $pages := where site.RegularPages "Section" "projects" }}
+{{ $pages = $pages.ByDate.Reverse }}
+<div class="tesla-page">
+  <div class="tesla-container">
+    <header class="tesla-page-header">
+      <h1>{{ .Title }}</h1>
+      {{ with .Content }}<div class="tesla-page-lead">{{ . }}</div>{{ end }}
+    </header>
+    <div class="tesla-project-grid">
+      {{ range $pages }}
+        {{ $img := partial "functions/get_featured_image.html" . }}
+        {{ $url := .RelPermalink }}
+        {{ $external := false }}
+        {{ with .Params.external_link }}{{ $url = . }}{{ $external = true }}{{ end }}
+        <article class="tesla-project-card">
+          <a class="tesla-project-media" href="{{ $url }}"{{ if $external }} target="_blank" rel="noopener"{{ end }} tabindex="-1" aria-hidden="true">
+            {{ if $img }}
+              {{ $canProcess := and (reflect.IsImageResourceProcessable $img) (ne $img.MediaType.SubType "gif") }}
+              {{ if $canProcess }}
+                {{ $thumb := ($img.Process "fill 800x450 Center webp") }}
+                <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="" loading="lazy" decoding="async">
+              {{ else }}
+                <img src="{{ $img.RelPermalink }}" alt="" loading="lazy" decoding="async">
+              {{ end }}
+            {{ end }}
+          </a>
+          <h2 class="tesla-project-title"><a href="{{ $url }}"{{ if $external }} target="_blank" rel="noopener"{{ end }}>{{ .Title }}</a></h2>
+          <p class="tesla-project-summary">{{ replaceRE `(?i)^\s*abstract\s+` "" (partial "functions/get_summary" . | plainify | htmlUnescape) | truncate 170 }}</p>
+          {{ with .Params.tags }}<p class="tesla-project-tags">{{ delimit (first 2 .) " · " }}</p>{{ end }}
+        </article>
+      {{ end }}
+    </div>
+  </div>
+</div>
+{{ end }}

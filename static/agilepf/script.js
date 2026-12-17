@@ -11,7 +11,7 @@
 
   function updateHeader() {
     if (!header) return;
-    header.classList.toggle('is-scrolled', window.scrollY > 8);
+    header.classList.toggle('is-scrolled', window.scrollY > 24);
   }
   updateHeader();
   window.addEventListener('scroll', updateHeader, { passive: true });
@@ -48,7 +48,7 @@
     });
 
     window.addEventListener('resize', function () {
-      if (window.innerWidth > 960) closeMenu();
+      if (window.innerWidth > 1023) closeMenu();
     });
   }
 
@@ -90,28 +90,17 @@
     });
   }
 
-  /* -----------------------------------------------------------------------
-     Scroll reveal
-     ----------------------------------------------------------------------- */
-  var revealItems = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
-
-  if (!reduceMotion && 'IntersectionObserver' in window && revealItems.length) {
-    var revealObserver = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            revealObserver.unobserve(entry.target);
-          }
+  // No section is active while the hero fills the reading band.
+  var firstSection = document.getElementById('abstract');
+  if (firstSection && navLinks.length) {
+    window.addEventListener('scroll', function () {
+      if (window.scrollY + window.innerHeight * 0.38 < firstSection.offsetTop) {
+        navLinks.forEach(function (link) {
+          link.classList.remove('active');
+          link.removeAttribute('aria-current');
         });
-      },
-      { threshold: 0.08, rootMargin: '0px 0px -6% 0px' }
-    );
-
-    revealItems.forEach(function (el) {
-      el.classList.add('reveal');
-      revealObserver.observe(el);
-    });
+      }
+    }, { passive: true });
   }
 
   /* -----------------------------------------------------------------------

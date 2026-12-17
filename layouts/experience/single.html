@@ -1,0 +1,77 @@
+{{ define "main" }}
+{{ $me := hugo.Data.authors.me }}
+<div class="tesla-page">
+  <div class="tesla-container tesla-container--reading">
+    <header class="tesla-page-header">
+      <h1>{{ .Title }}</h1>
+    </header>
+
+    <section class="tesla-resume-section">
+      <h2 class="tesla-section-title">Education</h2>
+      <div class="tesla-timeline">
+        {{ range $me.education }}
+        <article class="tesla-timeline-item tesla-timeline-item--row">
+          <p class="tesla-timeline-meta">{{ with .start }}{{ (time .).Format "January 2006" }}{{ end }} – {{ with .end }}{{ if eq . "now" }}Present{{ else }}{{ (time .).Format "January 2006" }}{{ end }}{{ end }}</p>
+          <div class="tesla-timeline-content">
+            <h3 class="tesla-item-title">{{ .area }}</h3>
+            <p class="tesla-item-sub">{{ .institution }}</p>
+          </div>
+        </article>
+        {{ end }}
+      </div>
+    </section>
+
+    <section class="tesla-resume-section">
+      <h2 class="tesla-section-title">Experience</h2>
+      <div class="tesla-timeline">
+        {{ range $me.experience }}
+        <article class="tesla-timeline-item tesla-timeline-item--row">
+          <p class="tesla-timeline-meta">{{ with .start }}{{ (time .).Format "January 2006" }}{{ end }} – {{ with .end }}{{ if eq . "now" }}Present{{ else }}{{ (time .).Format "January 2006" }}{{ end }}{{ end }}</p>
+          <div class="tesla-timeline-content">
+            <h3 class="tesla-item-title">{{ .role }}</h3>
+            <p class="tesla-item-sub">{{ .org }}</p>
+            {{ with .summary }}<div class="tesla-item-body">{{ . | markdownify }}</div>{{ end }}
+            {{ with .button }}<a class="tesla-text-link" href="{{ .url }}">{{ .text }}</a>{{ end }}
+          </div>
+        </article>
+        {{ end }}
+      </div>
+    </section>
+
+    <section class="tesla-resume-section">
+      <h2 class="tesla-section-title">Skills &amp; Hobbies</h2>
+      <div class="tesla-skills-grid">
+        {{ range $me.skills }}
+        <div class="tesla-skill-group">
+          <h3 class="tesla-col-title">{{ .name }}</h3>
+          <dl class="tesla-skill-list">
+            {{ range .items }}
+            <div class="tesla-skill-item">
+              <dt>{{ .name }}</dt>
+              <dd>{{ .description }}</dd>
+            </div>
+            {{ end }}
+          </dl>
+        </div>
+        {{ end }}
+      </div>
+    </section>
+
+    <section class="tesla-resume-section">
+      <h2 class="tesla-section-title">Awards</h2>
+      <div class="tesla-timeline">
+        {{ range $me.awards }}
+        <article class="tesla-timeline-item tesla-timeline-item--row">
+          <p class="tesla-timeline-meta">{{ (time .date).Format "January 2006" }}</p>
+          <div class="tesla-timeline-content">
+            <h3 class="tesla-item-title">{{ if .url }}<a href="{{ .url }}"{{ if findRE `^http` .url }} target="_blank" rel="noopener"{{ end }}>{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</h3>
+            <p class="tesla-item-sub">{{ .awarder }}</p>
+            {{ with .summary }}<div class="tesla-item-body">{{ . | markdownify }}</div>{{ end }}
+          </div>
+        </article>
+        {{ end }}
+      </div>
+    </section>
+  </div>
+</div>
+{{ end }}

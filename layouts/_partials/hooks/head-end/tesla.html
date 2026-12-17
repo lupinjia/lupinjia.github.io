@@ -1,0 +1,104 @@
+<script>
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+
+  function forceLight() {
+    if (root.classList.contains('dark')) root.classList.remove('dark');
+    root.style.colorScheme = 'light';
+  }
+  forceLight();
+
+  if (window.MutationObserver) {
+    new MutationObserver(forceLight).observe(root, { attributes: true, attributeFilter: ['class'] });
+  }
+
+  function updateHeader() {
+    var header = document.querySelector('.page-header');
+    if (!header) return;
+    header.classList.toggle('is-scrolled', window.scrollY > 24);
+  }
+  window.addEventListener('scroll', updateHeader, { passive: true });
+
+  function initCarousel() {
+    var carousel = document.querySelector('[data-tesla-carousel]');
+    if (!carousel) return;
+    var slides = Array.prototype.slice.call(carousel.querySelectorAll('.tesla-slide'));
+    if (slides.length < 2) return;
+    var dots = Array.prototype.slice.call(carousel.querySelectorAll('[data-carousel-dot]'));
+    var prev = carousel.querySelector('[data-carousel-prev]');
+    var next = carousel.querySelector('[data-carousel-next]');
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var index = 0;
+    var timer = null;
+
+    function show(i) {
+      index = (i + slides.length) % slides.length;
+      slides.forEach(function (slide, n) {
+        var active = n === index;
+        slide.classList.toggle('is-active', active);
+        slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+        Array.prototype.forEach.call(slide.querySelectorAll('a, button'), function (el) {
+          if (active) el.removeAttribute('tabindex');
+          else el.setAttribute('tabindex', '-1');
+        });
+      });
+      dots.forEach(function (dot, n) {
+        var active = n === index;
+        dot.classList.toggle('is-active', active);
+        dot.setAttribute('aria-current', active ? 'true' : 'false');
+      });
+    }
+
+    function stop() {
+      if (timer) {
+        window.clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    function start() {
+      if (reduced) return;
+      stop();
+      timer = window.setInterval(function () { show(index + 1); }, 9000);
+    }
+
+    if (prev) prev.addEventListener('click', function () { show(index - 1); start(); });
+    if (next) next.addEventListener('click', function () { show(index + 1); start(); });
+    dots.forEach(function (dot) {
+      dot.addEventListener('click', function () {
+        show(parseInt(dot.getAttribute('data-carousel-dot'), 10) || 0);
+        start();
+      });
+    });
+    carousel.addEventListener('mouseenter', stop);
+    carousel.addEventListener('mouseleave', start);
+    carousel.addEventListener('focusin', stop);
+    carousel.addEventListener('focusout', start);
+    show(0);
+    start();
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    forceLight();
+    updateHeader();
+    initCarousel();
+
+    var toggle = document.getElementById('nav-toggle');
+    if (toggle) {
+      var header = document.querySelector('.page-header');
+      function syncMenu() {
+        if (header) header.classList.toggle('menu-open', toggle.checked);
+      }
+      toggle.addEventListener('change', syncMenu);
+      Array.prototype.forEach.call(document.querySelectorAll('.tesla-nav-menu a'), function (link) {
+        link.addEventListener('click', function () { toggle.checked = false; syncMenu(); });
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && toggle.checked) { toggle.checked = false; syncMenu(); }
+      });
+    }
+  });
+})();
+</script>
