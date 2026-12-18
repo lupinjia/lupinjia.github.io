@@ -15,7 +15,7 @@ authors:
 #   - 'Equal contribution'
 
 date: '2026-07-28T00:00:00Z'
-# doi: '10.1109/ICARM62033.2024.10715938'
+doi: '10.1109/ICARM69740.2026.11774694'
 
 # Schedule page publish date (NOT publication's date).
 publishDate: '2026-07-28T00:00:00Z'
